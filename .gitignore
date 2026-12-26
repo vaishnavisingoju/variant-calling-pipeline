@@ -1,0 +1,4 @@
+data/
+results/*.sam
+results/*.bam
+results/*.bai

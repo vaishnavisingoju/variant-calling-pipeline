@@ -1,0 +1,43 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##bcftoolsVersion=1.22+htslib-1.22.1
+##bcftoolsCommand=mpileup -f data/reference.fasta results/aligned.sorted.bam
+##reference=file://data/reference.fasta
+##contig=<ID=ENA|MN908947|MN908947.3,length=29903>
+##ALT=<ID=*,Description="Represents allele(s) other than observed.">
+##INFO=<ID=INDEL,Number=0,Type=Flag,Description="Indicates that the variant is an INDEL.">
+##INFO=<ID=IDV,Number=1,Type=Integer,Description="Maximum number of raw reads supporting an indel">
+##INFO=<ID=IMF,Number=1,Type=Float,Description="Maximum fraction of raw reads supporting an indel">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Raw read depth">
+##INFO=<ID=VDB,Number=1,Type=Float,Description="Variant Distance Bias for filtering splice-site artefacts in RNA-seq data (bigger is better)",Version="3">
+##INFO=<ID=RPBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Read Position Bias (closer to 0 is better)">
+##INFO=<ID=MQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality Bias (closer to 0 is better)">
+##INFO=<ID=BQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Base Quality Bias (closer to 0 is better)">
+##INFO=<ID=MQSBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality vs Strand Bias (closer to 0 is better)">
+##INFO=<ID=SCBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Soft-Clip Length Bias (closer to 0 is better)">
+##INFO=<ID=SGB,Number=1,Type=Float,Description="Segregation based metric, http://samtools.github.io/bcftools/rd-SegBias.pdf">
+##INFO=<ID=MQ0F,Number=1,Type=Float,Description="Fraction of MQ0 reads (smaller is better)">
+##FORMAT=<ID=PL,Number=G,Type=Integer,Description="List of Phred-scaled genotype likelihoods">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths (high-quality bases)">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Allele count in genotypes for each ALT allele, in the same order as listed">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+##INFO=<ID=DP4,Number=4,Type=Integer,Description="Number of high-quality ref-forward , ref-reverse, alt-forward and alt-reverse bases">
+##INFO=<ID=MQ,Number=1,Type=Integer,Description="Average mapping quality">
+##bcftools_callVersion=1.22+htslib-1.22.1
+##bcftools_callCommand=call -mv -Ov -o results/variants.vcf; Date=Sat Dec 26 08:03:10 2026
+##bcftools_filterVersion=1.22+htslib-1.22.1
+##bcftools_filterCommand=filter -i 'QUAL>=30 && DP>=10' -o results/variants.filtered.vcf results/variants.vcf; Date=Sat Dec 26 08:03:17 2026
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	results/aligned.sorted.bam
+ENA|MN908947|MN908947.3	5270	.	TGGG	TGG	222.401	PASS	INDEL;IDV=84;IMF=0.43299;DP=194;VDB=2.74934e-07;SGB=-0.693147;RPBZ=-2.95499;MQBZ=-1.14434;MQSBZ=1.68398;BQBZ=-1.88324;SCBZ=0.199129;MQ0F=0;AC=1;AN=2;DP4=33,38,36,47;MQ=60	GT:PL:AD	0/1:255,0,255:71,83
+ENA|MN908947|MN908947.3	8704	.	TGG	TG	137.119	PASS	INDEL;IDV=9;IMF=0.818182;DP=11;VDB=0.602031;SGB=-0.662043;RPBZ=-1.07044;MQBZ=0;MQSBZ=0;BQBZ=-1.6863;SCBZ=-2.12132;MQ0F=0;AC=2;AN=2;DP4=1,0,5,4;MQ=60	GT:PL:AD	1/1:164,7,0:1,9
+ENA|MN908947|MN908947.3	9507	.	A	T	222.394	PASS	DP=259;VDB=1.90483e-37;SGB=-0.693147;RPBZ=0.0703984;MQBZ=0;MQSBZ=0;BQBZ=0.714286;SCBZ=0.503554;MQ0F=0;AC=1;AN=2;DP4=79,19,89,17;MQ=60	GT:PL:AD	0/1:255,0,255:98,106
+ENA|MN908947|MN908947.3	10665	.	T	C	78.4149	PASS	DP=10;VDB=0.00248765;SGB=-0.590765;MQ0F=0.1;AC=2;AN=2;DP4=0,0,5,0;MQ=27	GT:PL:AD	1/1:108,15,0:0,5
+ENA|MN908947|MN908947.3	11104	.	T	C	228.418	PASS	DP=238;VDB=0.941141;SGB=-0.693147;RPBZ=-1.68846;MQBZ=0;MQSBZ=0;BQBZ=1.67071;SCBZ=0.126655;MQ0F=0;AC=2;AN=2;DP4=1,0,131,58;MQ=60	GT:PL:AD	1/1:255,255,0:1,189
+ENA|MN908947|MN908947.3	12781	.	C	T	130.666	PASS	DP=249;VDB=0.110519;SGB=-0.693147;RPBZ=-4.46255;MQBZ=-1.87617;MQSBZ=-1.64466;BQBZ=-0.24953;SCBZ=0.482192;MQ0F=0;AC=1;AN=2;DP4=127,49,38,12;MQ=59	GT:PL:AD	0/1:165,0,255:176,50
+ENA|MN908947|MN908947.3	12915	.	CAGA	CA	181.743	PASS	INDEL;IDV=58;IMF=0.232932;DP=249;VDB=0.0399048;SGB=-0.693147;RPBZ=-2.07584;MQBZ=0.780883;MQSBZ=-0.635365;BQBZ=-2.57412;SCBZ=-1.3635;MQ0F=0;AC=1;AN=2;DP4=121,46,37,21;MQ=59	GT:PL:AD	0/1:215,0,255:167,58
+ENA|MN908947|MN908947.3	15246	.	A	G	74.6532	PASS	DP=26;VDB=0.0221621;SGB=-0.511536;RPBZ=0;MQBZ=-3.4641;MQSBZ=-0.105409;BQBZ=0;SCBZ=3.42911;MQ0F=0;AC=1;AN=2;DP4=7,3,2,1;MQ=56	GT:PL:AD	0/1:109,0,255:10,3
+ENA|MN908947|MN908947.3	19255	.	C	T	222.254	PASS	DP=235;VDB=1.02845e-10;SGB=-0.693147;RPBZ=8.12715;MQBZ=0;MQSBZ=0;BQBZ=2.10838;SCBZ=-2.0049;MQ0F=0;AC=1;AN=2;DP4=56,18,35,63;MQ=60	GT:PL:AD	0/1:255,0,255:74,98
+ENA|MN908947|MN908947.3	23235	.	A	AT	222.284	PASS	INDEL;IDV=77;IMF=0.401042;DP=192;VDB=2.90967e-06;SGB=-0.693147;RPBZ=0.956099;MQBZ=-1.22209;MQSBZ=0.60553;BQBZ=-1.72702;SCBZ=-1.64943;MQ0F=0;AC=1;AN=2;DP4=62,33,60,15;MQ=60	GT:PL:AD	0/1:255,0,189:95,75
+ENA|MN908947|MN908947.3	24953	.	G	A	222.364	PASS	DP=236;VDB=0.81132;SGB=-0.693147;RPBZ=3.2139;MQBZ=0;MQSBZ=0;BQBZ=-0.497345;SCBZ=-0.749818;MQ0F=0;AC=1;AN=2;DP4=82,20,104,21;MQ=60	GT:PL:AD	0/1:255,0,255:102,125
+ENA|MN908947|MN908947.3	26407	.	TC	T	84.7422	PASS	INDEL;IDV=55;IMF=0.232068;DP=237;VDB=0.659798;SGB=-0.693147;RPBZ=0.0381633;MQBZ=0.549725;MQSBZ=0.593771;BQBZ=-1.90283;SCBZ=-0.956195;MQ0F=0;AC=1;AN=2;DP4=118,43,40,15;MQ=59	GT:PL:AD	0/1:118,0,161:161,55
